@@ -1,0 +1,36 @@
+<?php
+/**
+ * Copyright © element119. All rights reserved.
+ * See LICENCE.txt for licence details.
+ */
+declare(strict_types=1);
+
+use Element119\MageVulnDbChecker\Block\Adminhtml\LastScan;
+use Element119\MageVulnDbChecker\Model\Feed\FeedSnapshot;
+use Magento\Framework\Escaper;
+
+/** @var LastScan $block */
+/** @var Escaper $escaper */
+
+$summary = $block->getSummary();
+?>
+<div class="message message-info">
+    <?php if ($summary === null): ?>
+        <div><?= $escaper->escapeHtml(__('No scan has run yet.')) ?></div>
+    <?php else: ?>
+        <div>
+            <strong><?= $escaper->escapeHtml(__('Last scan:')) ?></strong>
+            <?= $escaper->escapeHtml((string)($summary['ran_at'] ?? '')) ?> UTC
+            &middot; <?= $escaper->escapeHtml(__('Source: %1', $block->getSourceLabel($summary))) ?>
+            &middot; <?= $escaper->escapeHtml(__('%1 advisories', (int)($summary['advisoryCount'] ?? 0))) ?>
+            &middot; <?= $escaper->escapeHtml(__('%1 pending PR advisories', (int)($summary['pendingCount'] ?? 0))) ?>
+            &middot; <?= $escaper->escapeHtml((string)($summary['message'] ?? '')) ?>
+        </div>
+        <?php if (($summary['feedSource'] ?? null) === FeedSnapshot::SOURCE_CSV): ?>
+            <div><?= $escaper->escapeHtml(__('Warning: the CSV fallback data is frozen and no longer updated.')) ?></div>
+        <?php endif; ?>
+        <?php if ((int)($summary['pendingCount'] ?? 0) > 0): ?>
+            <div><?= $escaper->escapeHtml(__('Warning: pending pull request advisories are included. They are experimental and unconfirmed.')) ?></div>
+        <?php endif; ?>
+    <?php endif; ?>
+</div>

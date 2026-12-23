@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © element119. All rights reserved.
+ * See LICENCE.txt for licence details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Element119\MageVulnDbChecker\Model\ResourceModel\FindingRecord\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">element119_magevulndb_finding</argument>
+            <argument name="resourceModel" xsi:type="string">Element119\MageVulnDbChecker\Model\ResourceModel\FindingRecord</argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="magevulndb_checker_finding_listing_data_source" xsi:type="string">Element119\MageVulnDbChecker\Model\ResourceModel\FindingRecord\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

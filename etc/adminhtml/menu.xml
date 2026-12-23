@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © element119. All rights reserved.
+ * See LICENCE.txt for licence details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Element119_MageVulnDbChecker::reports"
+             title="MageVulnDB Checker"
+             translate="title"
+             module="Element119_MageVulnDbChecker"
+             sortOrder="1010"
+             parent="Magento_Reports::report"
+             resource="Element119_MageVulnDbChecker::findings"/>
+        <add id="Element119_MageVulnDbChecker::findings"
+             title="Vulnerable Modules"
+             translate="title"
+             module="Element119_MageVulnDbChecker"
+             sortOrder="10"
+             parent="Element119_MageVulnDbChecker::reports"
+             action="magevulndb_checker/findings/index"
+             resource="Element119_MageVulnDbChecker::findings"/>
+    </menu>
+</config>
