@@ -1,7 +1,7 @@
 {
-    "name": "element119/module-name",
+    "name": "element119/module-magevulndb-checker",
     "type": "magento2-module",
-    "description": "A Magento 2 module that...",
+    "description": "Scans installed Magento 2 modules against the sansecio/magevulndb advisory database and reports vulnerable extensions.",
     "license": "proprietary",
     "authors": [
         {
@@ -10,11 +10,23 @@
         }
     ],
     "require": {
-        "magento/module-name": "^100.0"
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",
+        "ext-zlib": "*",
+        "composer/semver": "^3.0",
+        "magento/framework": "^103.0",
+        "magento/module-backend": "*",
+        "magento/module-config": "*",
+        "magento/module-cron": "*",
+        "magento/module-email": "*",
+        "magento/module-reports": "*",
+        "magento/module-store": "*",
+        "magento/module-ui": "*",
+        "ramsey/uuid": "^4.2",
+        "symfony/yaml": "^5.4 || ^6.4 || ^7.0"
     },
     "autoload": {
         "psr-4": {
-            "Element119\\ModuleName\\": ""
+            "Element119\\MageVulnDbChecker\\": ""
         },
         "files": [
             "registration.php"
