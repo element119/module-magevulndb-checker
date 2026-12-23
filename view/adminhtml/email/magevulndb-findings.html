@@ -1,0 +1,38 @@
+<!--
+/**
+ * Copyright © element119. All rights reserved.
+ * See LICENCE.txt for licence details.
+ */
+-->
+<!--@subject {{trans "MageVulnDB: %new_count new / %total_count vulnerable module finding(s)" new_count=$new_count total_count=$total_count}} @-->
+<!--@vars {
+"var new_count":"New Findings Count",
+"var total_count":"Total Findings Count",
+"var findings":"Findings",
+"var grid_url":"Findings Grid URL"
+} @-->
+<table>
+    <tr class="email-intro">
+        <td>
+            <p class="greeting">
+                {{trans "MageVulnDB found %new_count new and %total_count total vulnerable module finding(s) on this store:" new_count=$new_count total_count=$total_count}}
+            </p>
+        </td>
+    </tr>
+    <tr class="email-information">
+        <td>
+            {{layout handle="magevulndb_checker_findings_email" findings=$findings area="adminhtml"}}
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <p>
+                {{trans "Review all findings in the admin panel:"}}
+                <a href="{{var grid_url}}">{{trans "View findings"}}</a>
+            </p>
+            <p>
+                {{trans "Note: findings marked as Pending PR come from unreviewed, unmerged advisory submissions and have not been verified."}}
+            </p>
+        </td>
+    </tr>
+</table>
