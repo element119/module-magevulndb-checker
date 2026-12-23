@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © element119. All rights reserved.
+ * See LICENCE.txt for licence details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <system>
+            <magevulndb_checker>
+                <enabled>1</enabled>
+                <cron_schedule>0 3 * * *</cron_schedule>
+                <include_disabled_modules>1</include_disabled_modules>
+                <archive_url>https://codeload.github.com/sansecio/magevulndb/tar.gz/refs/heads/main</archive_url>
+                <csv_fallback_enabled>0</csv_fallback_enabled>
+                <csv_url>https://raw.githubusercontent.com/sansecio/magevulndb/main/magento2-vulnerable-extensions.csv</csv_url>
+                <admin_notice_enabled>1</admin_notice_enabled>
+                <email_enabled>0</email_enabled>
+                <email_frequency>new_only</email_frequency>
+                <ignore_list_enabled>0</ignore_list_enabled>
+                <pending_prs_enabled>0</pending_prs_enabled>
+                <github_token backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+                <github_api_url>https://api.github.com/repos/sansecio/magevulndb</github_api_url>
+            </magevulndb_checker>
+        </system>
+    </default>
+</config>

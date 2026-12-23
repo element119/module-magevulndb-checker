@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © element119. All rights reserved.
+ * See LICENCE.txt for licence details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="system">
+            <group id="magevulndb_checker"
+                   translate="label"
+                   sortOrder="1110"
+                   showInDefault="1"
+                   showInWebsite="0"
+                   showInStore="0">
+                <label>MageVulnDB Checker</label>
+                <field id="enabled"
+                       type="select"
+                       translate="label"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0"
+                       canRestore="1">
+                    <label>Enable Scheduled Scanning</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="cron_schedule"
+                       translate="label"
+                       type="text"
+                       sortOrder="20"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0"
+                       canRestore="1">
+                    <label>Scan Schedule (Cron Expression)</label>
+                    <backend_model>Element119\MageVulnDbChecker\Model\Config\Backend\CronExpression</backend_model>
+                    <depends>
+                        <field id="system/magevulndb_checker/enabled">1</field>
+                    </depends>
+                </field>
+                <field id="include_disabled_modules"
+                       translate="label"
+                       type="select"
+                       sortOrder="30"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0"
+                       canRestore="1">
+                    <label>Include Disabled Modules</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="archive_url"
+                       translate="label"
+                       type="text"
+                       sortOrder="40"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0"
+                       canRestore="1">
+                    <label>Advisory Archive URL</label>
+                    <validate>required-entry validate-url</validate>
+                </field>
+                <field id="csv_fallback_enabled"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="50"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0"
+                       canRestore="1">
+                    <label>Use CSV Fallback</label>
+                    <comment>Fall back to the frozen CSV list if the advisory archive cannot be fetched and no cached copy exists.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="csv_url"
+                       translate="label"
+                       type="text"
+                       sortOrder="60"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0"
+                       canRestore="1">
+                    <label>CSV Fallback URL</label>
+                    <validate>required-entry validate-url</validate>
+                    <depends>
+                        <field id="system/magevulndb_checker/csv_fallback_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="admin_notice_enabled"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="70"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0"
+                       canRestore="1">
+                    <label>Show Admin Notice</label>
+                    <comment>Display a system message to admins when vulnerable modules are found.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="email_enabled"
+                       translate="label"
+                       type="select"
+                       sortOrder="80"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0"
+                       canRestore="1">
+                    <label>Send Email Notifications</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="email_recipients"
+                       translate="label"
+                       sortOrder="90"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Email Recipients</label>
+                    <validate>validate-email</validate>
+                    <frontend_model>Element119\MageVulnDbChecker\Block\Adminhtml\Form\Field\EmailRecipients</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                    <depends>
+                        <field id="system/magevulndb_checker/email_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="email_frequency"
+                       translate="label"
+                       type="select"
+                       sortOrder="100"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0"
+                       canRestore="1">
+                    <label>Email Frequency</label>
+                    <source_model>Element119\MageVulnDbChecker\Model\Config\Source\EmailFrequency</source_model>
+                    <depends>
+                        <field id="system/magevulndb_checker/email_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="ignore_list_enabled"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="110"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0"
+                       canRestore="1">
+                    <label>Enable Ignore List</label>
+                    <comment>Mute false positives for the listed modules. Takes effect at the next scan.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="ignored_modules"
+                       translate="label comment"
+                       sortOrder="120"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Ignored Modules</label>
+                    <comment>Values should be in the Vendor_Module format.</comment>
+                    <validate>no-marginal-whitespace validate-no-html-tags</validate>
+                    <frontend_model>Element119\MageVulnDbChecker\Block\Adminhtml\Form\Field\IgnoredModules</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                    <depends>
+                        <field id="system/magevulndb_checker/ignore_list_enabled">1</field>
+                    </depends>
+                </field>
+                <field id="pending_prs_enabled"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="130"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0"
+                       canRestore="1">
+                    <label>Include Pending Reports from Open Pull Requests (Experimental)</label>
+                    <comment>Also lists advisories proposed in open pull requests on the magevulndb repository. This data is unreviewed and may be inaccurate.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="github_token"
+                       translate="label comment"
+                       type="obscure"
+                       sortOrder="140"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>GitHub Token</label>
+                    <comment>Optional. Raises the GitHub API rate limit for the pending pull request feed. Only ever sent to api.github.com.</comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends>
+                        <field id="system/magevulndb_checker/pending_prs_enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
