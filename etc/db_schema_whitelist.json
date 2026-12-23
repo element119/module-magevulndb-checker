@@ -1,0 +1,38 @@
+{
+    "element119_magevulndb_finding": {
+        "column": {
+            "finding_id": true,
+            "module_name": true,
+            "package_name": true,
+            "installed_version": true,
+            "module_enabled": true,
+            "match_type": true,
+            "advisory_id": true,
+            "title": true,
+            "severity": true,
+            "severity_rank": true,
+            "cvss": true,
+            "affected": true,
+            "access": true,
+            "known_exploited": true,
+            "abandoned": true,
+            "reference": true,
+            "update_url": true,
+            "cve": true,
+            "ghsa": true,
+            "source": true,
+            "pr_number": true,
+            "pr_url": true,
+            "first_detected_at": true,
+            "last_detected_at": true
+        },
+        "index": {
+            "ELEMENT119_MAGEVULNDB_FINDING_SEVERITY_RANK": true,
+            "ELEMENT119_MAGEVULNDB_FINDING_SOURCE": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "ELEMENT119_MAGEVULNDB_FINDING_MODULE_NAME_ADVISORY_ID": true
+        }
+    }
+}

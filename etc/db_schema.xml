@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © element119. All rights reserved.
+ * See LICENCE.txt for licence details.
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="element119_magevulndb_finding"
+           resource="default"
+           engine="innodb"
+           comment="MageVulnDB Checker Findings">
+        <column name="finding_id"
+                xsi:type="int"
+                unsigned="true"
+                nullable="false"
+                identity="true"
+                comment="Finding ID"/>
+        <column name="module_name"
+                xsi:type="varchar"
+                length="255"
+                nullable="false"
+                comment="Module Name"/>
+        <column name="package_name"
+                xsi:type="varchar"
+                length="255"
+                nullable="true"
+                comment="Composer Package"/>
+        <column name="installed_version"
+                xsi:type="varchar"
+                length="64"
+                nullable="true"
+                comment="Installed Version"/>
+        <column name="module_enabled"
+                xsi:type="smallint"
+                nullable="false"
+                default="1"
+                comment="Module Enabled"/>
+        <column name="match_type"
+                xsi:type="varchar"
+                length="32"
+                nullable="false"
+                comment="Match Type"/>
+        <column name="advisory_id"
+                xsi:type="varchar"
+                length="36"
+                nullable="false"
+                comment="Advisory ID"/>
+        <column name="title"
+                xsi:type="text"
+                nullable="false"
+                comment="Title"/>
+        <column name="severity"
+                xsi:type="varchar"
+                length="16"
+                nullable="false"
+                default="unscored"
+                comment="Severity"/>
+        <column name="severity_rank"
+                xsi:type="smallint"
+                unsigned="true"
+                nullable="false"
+                default="0"
+                comment="Severity Rank"/>
+        <column name="cvss"
+                xsi:type="varchar"
+                length="255"
+                nullable="true"
+                comment="CVSS"/>
+        <column name="affected"
+                xsi:type="varchar"
+                length="255"
+                nullable="false"
+                comment="Affected Versions"/>
+        <column name="access"
+                xsi:type="varchar"
+                length="16"
+                nullable="true"
+                comment="Access"/>
+        <column name="known_exploited"
+                xsi:type="smallint"
+                nullable="false"
+                default="0"
+                comment="Known Exploited"/>
+        <column name="abandoned"
+                xsi:type="smallint"
+                nullable="false"
+                default="0"
+                comment="Abandoned"/>
+        <column name="reference"
+                xsi:type="text"
+                nullable="true"
+                comment="Reference"/>
+        <column name="update_url"
+                xsi:type="text"
+                nullable="true"
+                comment="Update URL"/>
+        <column name="cve"
+                xsi:type="varchar"
+                length="32"
+                nullable="true"
+                comment="CVE"/>
+        <column name="ghsa"
+                xsi:type="varchar"
+                length="32"
+                nullable="true"
+                comment="GHSA"/>
+        <column name="source"
+                xsi:type="varchar"
+                length="16"
+                nullable="false"
+                comment="Source"/>
+        <column name="pr_number"
+                xsi:type="int"
+                unsigned="true"
+                nullable="true"
+                comment="Pull Request Number"/>
+        <column name="pr_url"
+                xsi:type="varchar"
+                length="255"
+                nullable="true"
+                comment="Pull Request URL"/>
+        <column name="first_detected_at"
+                xsi:type="timestamp"
+                on_update="false"
+                nullable="false"
+                default="CURRENT_TIMESTAMP"
+                comment="First Detected At"/>
+        <column name="last_detected_at"
+                xsi:type="timestamp"
+                on_update="false"
+                nullable="false"
+                default="CURRENT_TIMESTAMP"
+                comment="Last Detected At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="finding_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="ELEMENT119_MAGEVULNDB_FINDING_MODULE_NAME_ADVISORY_ID">
+            <column name="module_name"/>
+            <column name="advisory_id"/>
+        </constraint>
+        <index referenceId="ELEMENT119_MAGEVULNDB_FINDING_SEVERITY_RANK" indexType="btree">
+            <column name="severity_rank"/>
+        </index>
+        <index referenceId="ELEMENT119_MAGEVULNDB_FINDING_SOURCE" indexType="btree">
+            <column name="source"/>
+        </index>
+    </table>
+</schema>
