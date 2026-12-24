@@ -50,18 +50,22 @@ class EmailNotifier
             return false;
         }
 
-        $this->transportBuilder->setTemplateIdentifier(self::TEMPLATE_ID)
-            ->setTemplateOptions(['area' => Area::AREA_ADMINHTML, 'store' => Store::DEFAULT_STORE_ID])
-            ->setTemplateVars([
-                'new_count' => count($result->newFindings),
-                'total_count' => $result->total,
-                'findings' => $this->toRows($findings),
-                'grid_url' => $this->backendUrl->getUrl('magevulndb_checker/findings/index', ['_nosecret' => true]),
-            ])
-            ->setFromByScope('general')
-            ->addTo($recipients)
-            ->getTransport()
-            ->sendMessage();
+        $templateVars = [
+            'new_count' => count($result->newFindings),
+            'total_count' => $result->total,
+            'findings' => $this->toRows($findings),
+            'grid_url' => $this->backendUrl->getUrl('magevulndb_checker/findings/index', ['_nosecret' => true]),
+        ];
+
+        foreach ($recipients as $recipient) {
+            $this->transportBuilder->setTemplateIdentifier(self::TEMPLATE_ID)
+                ->setTemplateOptions(['area' => Area::AREA_ADMINHTML, 'store' => Store::DEFAULT_STORE_ID])
+                ->setTemplateVars($templateVars)
+                ->setFromByScope('general')
+                ->addTo($recipient)
+                ->getTransport()
+                ->sendMessage();
+        }
 
         return true;
     }

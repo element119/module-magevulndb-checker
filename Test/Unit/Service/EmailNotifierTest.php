@@ -77,6 +77,15 @@ class EmailNotifierTest extends TestCase
         $this->assertSame('https://admin/grid', $vars()['grid_url']);
     }
 
+    public function testNotifierSendsSeparateMessagePerRecipient(): void
+    {
+        $this->configure('every_scan', ['a@example.com', 'b@example.com']);
+        $finding = $this->finding('Vendor_A', 'a', 'high');
+        $this->expectSend(['a@example.com', 'b@example.com']);
+
+        $this->assertTrue($this->notifier->notify(new SyncResult(1, [$finding], [$finding])));
+    }
+
     public function testNotifierSkipsWhenDisabledOrNoRecipients(): void
     {
         $finding = $this->finding('Vendor_A', 'a', 'high');
@@ -91,23 +100,29 @@ class EmailNotifierTest extends TestCase
         $this->assertFalse($this->notifier->notify($result));
     }
 
-    private function configure(string $frequency): void
+    /**
+     * @param string[] $recipients
+     */
+    private function configure(string $frequency, array $recipients = ['a@example.com']): void
     {
         $this->config->method('isEmailEnabled')->willReturn(true);
-        $this->config->method('getEmailRecipients')->willReturn(['a@example.com']);
+        $this->config->method('getEmailRecipients')->willReturn($recipients);
         $this->config->method('getEmailFrequency')->willReturn($frequency);
         $this->url->method('getUrl')->with('magevulndb_checker/findings/index', ['_nosecret' => true])
             ->willReturn('https://admin/grid');
     }
 
     /**
+     * @param string[] $recipients
      * @return callable returns the captured template vars
      */
-    private function expectSend(): callable
+    private function expectSend(array $recipients = ['a@example.com']): callable
     {
         $captured = [];
+        $sentTo = [];
+        $transports = 0;
         $transport = $this->createMock(TransportInterface::class);
-        $transport->expects($this->once())->method('sendMessage');
+        $transport->expects($this->exactly(count($recipients)))->method('sendMessage');
         $this->transportBuilder->method('setTemplateIdentifier')->with('magevulndb_checker_findings')
             ->willReturnSelf();
         $this->transportBuilder->method('setTemplateOptions')->willReturnSelf();
@@ -119,8 +134,22 @@ class EmailNotifierTest extends TestCase
             }
         );
         $this->transportBuilder->method('setFromByScope')->with('general')->willReturnSelf();
-        $this->transportBuilder->method('addTo')->with(['a@example.com'])->willReturnSelf();
-        $this->transportBuilder->method('getTransport')->willReturn($transport);
+        $this->transportBuilder->expects($this->exactly(count($recipients)))->method('addTo')->willReturnCallback(
+            function ($address) use (&$sentTo) {
+                $sentTo[] = $address;
+
+                return $this->transportBuilder;
+            }
+        );
+        $this->transportBuilder->method('getTransport')->willReturnCallback(
+            function () use ($transport, &$sentTo, &$transports, $recipients) {
+                // Each transport must carry exactly one recipient, in order
+                $transports++;
+                $this->assertSame(array_slice($recipients, 0, $transports), $sentTo);
+
+                return $transport;
+            }
+        );
 
         return function () use (&$captured) {
             return $captured;
